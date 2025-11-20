@@ -1,0 +1,296 @@
+/* ============================
+   GLOBAL / RESET
+   ============================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root{
+  --bg: #f3f6fa;
+  --card: #ffffff;
+  --accent: #0077cc;
+  --accent-2: #00b4d8;
+  --muted: #6b7280;
+  --success: #21bf73;
+  --danger: #ff6b6b;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+  --radius: 12px;
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Page background */
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: #111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height: 1.45;
+}
+
+/* ============================
+   NAVBAR
+   ============================ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card);
+  padding: 12px 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--accent);
+  letter-spacing: 0.2px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #374151;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 6px;
+  border-radius: 6px;
+  transition: color .18s ease, background .18s ease, transform .12s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+  background: rgba(0,119,204,0.06);
+  transform: translateY(-1px);
+}
+
+.nav-links a.active {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 6px;
+}
+
+/* ============================
+   MAIN CONTAINER / CARD
+   ============================ */
+.todo {
+  padding: 40px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: calc(100vh - 72px);
+}
+
+.container {
+  width: 100%;
+  max-width: 680px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));
+  border-radius: var(--radius);
+  padding: 30px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(15,23,42,0.03);
+}
+
+/* Heading */
+.container h1 {
+  color: var(--accent);
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+/* ============================
+   INPUT AREA (for addtask.html only)
+   ============================ */
+.todo-box {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+/* Inputs */
+.todo-box input[type="text"],
+.todo-box input[type="date"],
+.todo-box input[type="time"] {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.97rem;
+  outline: none;
+  min-width: 150px;
+}
+
+.todo-box input[type="text"] {
+  flex: 1 1 220px;
+  min-width: 180px;
+}
+
+/* Focus */
+.todo-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(0,119,204,0.06);
+}
+
+/* Add Button */
+.btn {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(3,102,214,0.12); }
+
+/* ============================
+   TASK LIST STYLES (pending / finished)
+   ============================ */
+.task-list, #taskList, #finishedList {
+  list-style: none;
+  padding: 6px 6px 2px 6px;
+  margin: 0;
+}
+
+/* Task item */
+.task-list li,
+#taskList li,
+#finishedList li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #0077cc 0%, #00a6d6 100%);
+  color: #ffffff;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin: 10px 0;
+  transition: transform .14s ease, box-shadow .14s ease, opacity .18s ease;
+  cursor: default;
+}
+
+/* A lighter style for finished tasks */
+#finishedList li {
+  background: linear-gradient(135deg, #21bf73 0%, #42d392 100%);
+  color: #023020;
+}
+
+/* Hover */
+.task-list li:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(2,6,23,0.08); }
+
+/* Text area inside li */
+.task-list li span,
+#taskList li span,
+#finishedList li span {
+  flex: 1 1 auto;
+  font-size: 0.98rem;
+  color: inherit;
+  word-break: break-word;
+}
+
+/* Small meta (date/time) style if you need separate styling */
+.task-meta {
+  display: block;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.85);
+  margin-top: 4px;
+}
+
+/* Completed / done visual (if moved back) */
+.task-list li.completed,
+#taskList li.completed {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+/* ============================
+   BUTTONS INSIDE EACH TASK
+   ============================ */
+.complete-btn,
+.delete-btn {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Done / Complete button (on pending list) */
+.complete-btn {
+  background: rgba(255,255,255,0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,0.12);
+  margin-right: 6px;
+}
+
+.complete-btn:hover {
+  background: rgba(255,255,255,0.22);
+}
+
+/* Delete button for pending - white outline */
+.delete-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+/* Delete button for finished list (red style) */
+#finishedList .delete-btn {
+  background: rgba(255,255,255,0.96);
+  color: var(--danger);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Hover states */
+.delete-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.06); }
+
+/* ============================
+   EMPTY STATE TEXT
+   ============================ */
+.task-list p,
+#taskList p,
+#finishedList p {
+  color: var(--muted);
+  text-align: center;
+  padding: 18px 10px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* ============================
+   SMALL SCREEN / RESPONSIVE
+   ============================ */
+@media (max-width: 640px) {
+  .container { padding: 20px; border-radius: 10px; }
+  .todo { padding: 24px 12px; }
+  .nav-links { gap: 10px; }
+  .nav-links a { padding: 6px 4px; font-size: 0.95rem; }
+  .todo-box { gap: 8px; flex-direction: column; align-items: stretch; }
+  .todo-box input[type="text"] { width: 100%; }
+  .btn { width: 100%; }
+  .task-list li { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+  .complete-btn, .delete-btn { width: auto; }
+}
+
+/* ============================
+   UTILITY
+   ============================ */
+.hidden { display: none !important; }
+.center { text-align: center; }
